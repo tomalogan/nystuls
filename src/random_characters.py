@@ -160,7 +160,7 @@ dice['MT'] = [6, 9, 7, 9, 7, 4]
 
 def best_of(dice):
     nums = []
-    for x in xrange(dice):
+    for x in range(dice):
         nums.append(random.randint(1, 6))
     nums = sorted(nums, reverse=True)
     result = nums[0] + nums[1] + nums[2]
@@ -171,7 +171,7 @@ def get_hp_level(level, hd, class_num=None, class_name=None):
     if class_num is None:
         class_num = classes.index(class_name)
     hp = 0
-    for x in xrange(int(level)):
+    for x in range(int(level)):
         if hd < maxhd[class_num]:
             hp_add = random.randint(3, hitdice[class_num])
             hd = hd + 1
@@ -203,7 +203,7 @@ def get_hp(c):
         hp = hp + random.randint(3, hitdice[c['class_num']])
         hd = hd + 1
 
-    for x in xrange(c['class_cnt']):
+    for x in range(c['class_cnt']):
         class_name = c['classes'][x]
         logging.debug("Rolling hit points for class {}".format(class_name))
         level = c['class_lvl'][x]
@@ -216,7 +216,7 @@ def get_hp(c):
 
 
 def get_abilities(character):
-    for x in xrange(len(ability_types)):
+    for x in range(len(ability_types)):
         ability = ability_types[x]
         character[ability] = best_of(dice[character['class']][x])
         if character[ability] < min_abilities[character['class_num']][x]:
@@ -235,9 +235,9 @@ def get_abilities(character):
 
 
 def fix_level(c):
-    for x in xrange(c['class_cnt']):
+    for x in range(c['class_cnt']):
         logging.debug("Class cnt is {}; class levels are {}".format(c['class_cnt'], c['class_lvl']))
-        level = c['class_lvl'][x]
+        level = int(c['class_lvl'][x])
         logging.debug("Found level of {}".format(level))
         maxlvl = get_level_limit(c, x)
         logging.debug("Maximum level is {}".format(maxlvl))
@@ -247,7 +247,7 @@ def fix_level(c):
                 logging.debug("Racial level maximum exceeded; reset to {}".format(newlvl))
                 c['class_lvl'][x] = newlvl
     str = ""
-    for x in xrange(c['class_cnt']):
+    for x in range(c['class_cnt']):
         str = str + "{}/".format(c['class_lvl'][x])
     c['level'] = str[0:len(str) - 1]
 
@@ -335,14 +335,29 @@ def set_fighter_abilities(character):
         character['todam'] = 7
 
     # Set number of attacks based upon melee specialization
-    if character['class'] == "Fighter" or character['class'] == "Ranger" or character['class'] == "Paladin":
-        if level < 7:
-            character['numatt'] = 1.5
-        elif level < 13:
-            character['numatt'] = 2.0
-        else:
-            character['numatt'] = 2.5
+    if character['class'] == "Fighter" or chaacter['class'] == "Ranger" or character['class'] == "Paladin": 
 
+    # Modified specialization rules
+        if level < 4:
+            character['numatt'] = 1
+            character['tohit'] += 1
+            character['todam'] += 1
+        elif level <= 7:
+            character['numatt'] = 1.5
+            character['tohit'] += 2
+            character['todam'] += 2
+        elif level > 7:
+            character['numatt'] = 2.0
+            character['tohit'] += 1
+            character['todam'] += 1
+#
+#        if level < 7:
+#            character['numatt'] = 1.5
+#        elif level < 13:
+#            character['numatt'] = 2.0
+#        else:
+#            character['numatt'] = 2.5
+#
 
 def init_character():
     c = {}
@@ -477,7 +492,7 @@ def Print_Character(c, cnt):
 
     weapons = ""
     if len(c['weapons']) > 0:
-        for i in xrange(len(c['weapons']) - 1):
+        for i in range(len(c['weapons']) - 1):
             weapons = weapons + c['weapons'][i]['name']
             if c['weapons'][i]['cnt'] > 1:
                 weapons = weapons + "(x{})".format(c['weapons'][i]['cnt'])
@@ -488,7 +503,7 @@ def Print_Character(c, cnt):
 
     stuff = ""
     if len(c['stuff']) > 0:
-        for i in xrange(len(c['stuff']) - 1):
+        for i in range(len(c['stuff']) - 1):
             stuff = stuff + c['stuff'][i]['name']
             if c['stuff'][i]['cnt'] > 1:
                 stuff = stuff + "(x{})".format(c['stuff'][i]['cnt'])
@@ -527,7 +542,7 @@ def get_non_Drow_NPC_race(class_name):
 
 def create_NPC_party(level=5, race=None):
     fighters = random.randint(2, 3)
-    for x in xrange(fighters):
+    for x in range(fighters):
         if not race:
             tmp_race = get_non_Drow_NPC_race("Fighter")
         else:
@@ -535,7 +550,7 @@ def create_NPC_party(level=5, race=None):
         generate_character(tables, class_name="Fighter", level=level, race=tmp_race)
 
     clerics = random.randint(1, 2)
-    for x in xrange(clerics):
+    for x in range(clerics):
         if not race:
             tmp_race = get_non_Drow_NPC_race("Cleric")
         else:
@@ -601,7 +616,7 @@ def create_DrowPatrol():
         cnt = cnt + 1
         generate_character(tables, class_name="Fighter", level=random.randint(7, 9), race="Drow", cnt=cnt)
         cnt = cnt + 1
-    for x in xrange(lackeys):
+    for x in range(lackeys):
         generate_character(tables, class_name="Fighter", level=levels, race="Drow", cnt=cnt)
         cnt = cnt + 1
 
@@ -631,7 +646,7 @@ def create_DrowParty():
         cnt = cnt + 1
         generate_character(tables, class_name="Fighter", race="Drow", level=random.randint(7, 9), cnt=cnt)
         cnt = cnt + 1
-    for x in xrange(lackeys):
+    for x in range(lackeys):
         generate_character(tables, class_name="Fighter", race="Drow", level=levels, cnt=cnt)
         cnt = cnt + 1
 
@@ -738,7 +753,7 @@ def generate_character(tables, class_name=None, level=None, race=None, cnt=None)
             character['level'] = "{}".format(level)
         else:
             str = ""
-            for x in xrange(character['class_cnt']):
+            for x in range(character['class_cnt']):
                 level = random.randint(5, 9)
                 character['class_lvl'].append(level)
                 str = str + "{}/".format(level)
@@ -750,7 +765,7 @@ def generate_character(tables, class_name=None, level=None, race=None, cnt=None)
         if not "/" in level:
             logging.debug("Level is a string without a slash")
             str = ""
-            for x in xrange(character['class_cnt']):
+            for x in range(character['class_cnt']):
                 character['class_lvl'].append(level)
                 str = str + "{}/".format(level)
             character['level'] = str[0:len(str) - 1]
@@ -768,10 +783,12 @@ def generate_character(tables, class_name=None, level=None, race=None, cnt=None)
     if character['dexterity'] == 18:
         character['numatt'] = character['numatt'] + 1.0
 
-    # Add weapon specialization
-    if (character['class'] == 'Fighter' or character['class'] == 'Ranger' or character['class'] == 'Paladin'):
-        character['tohit'] = character['tohit'] + 3
-        character['todam'] = character['todam'] + 3
+# Already set in set_fighter_attributes
+#    # Add weapon specialization
+#    if (character['class'] == 'Fighter' or character['class'] == 'Ranger' or character['class'] == 'Paladin'):
+#        character['tohit'] = character['tohit'] + 3
+#        character['todam'] = character['todam'] + 3
+#
 
     # Equip the character
     if character['class'] == 'Fighter' and character['race'] == 'Drow':
@@ -830,7 +847,7 @@ if __name__ == '__main__':
     tables = read_tables()
 
     if not args.party:
-        for x in xrange(args.number):
+        for x in range(args.number):
             generate_character(tables, class_name=args.class_name, level=args.level, race=args.race)
     else:
         if args.party == "DrowPatrol":

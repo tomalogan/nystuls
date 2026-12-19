@@ -30,7 +30,7 @@ def read_monsters():
             if "-" in m['HD']:
                 logging.debug("Found dash in HD: {} {}".format(t[0], t[5]))
             m['Lair'] = t[6]
-            m['TT'] = t[7]
+            m['TT'] = t[7] if t[7] != 'None' else None
             m['NATT'] = t[8]
             m['DA'] = t[9]
             m['SA'] = t[10]
@@ -99,14 +99,12 @@ def get_monster_hp(monster, cnt, maxhp=True):
         hp_list = []
         for x in range(cnt):
             hp = plus - minus
-            for x in range(hd):
+            for x in range(int(hd)):
                 hp = hp + random.randint(1, 8)
-            if hp < 0:
+            if hp < 1:
                 hp = 1
             hp_list.append(int(hp))
     monster['level'] = hd
     return hp_list
-
-
 
 

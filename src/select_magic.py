@@ -123,7 +123,7 @@ if __name__ == '__main__':
     logging.info("Starting run")
 
     tables = read_tables()
-    name = raw_input("Please enter NPC name: ")
+    name = input("Please enter NPC name: ")
 
     cart = {}
     cart['total'] = 0
