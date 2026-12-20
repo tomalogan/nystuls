@@ -424,6 +424,8 @@ def get_any_magic(tables):
         item = get_sword(tables)
     else:
         item = get_misc_weapon(tables)
+
+    logging.info("In get_any_magic, item is {}".format(item))
     return (item)
 
 
@@ -503,10 +505,15 @@ def get_magic(tables, x):
             for x in range(num):
                 list.append(get_potion(tables))
     elif x == 'T':
+        logging.info("Type is {}; Perentage is {}".format(x,pct))
         if pct <= 50:
             num = random.randrange(1, 4)
             for x in range(num):
-                list.append(get_scroll(tables))
+                logging.info("x = {} ".format(x))
+                tmp = get_scroll(tables)
+                logging.info("scroll is {}".format(tmp))
+                list.append(tmp)
+                logging.info("list is {}".format(list))
     elif x == 'U':
         if pct <= 70:
             list.append(get_ring(tables))
@@ -715,7 +722,8 @@ if __name__ == '__main__':
     elif args.single:
         item = []
         item.append(get_any_magic(tables))
-        print(item[0]['name'])
+        logging.info("{}".item)
+        #print(item[0]['name'])
     else:
         logging.info("Must choose an option")
 
