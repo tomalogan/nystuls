@@ -47,12 +47,25 @@ Dam/Att: {},SA: {},SD: {},MR: {},I: {},Ali: {},Size: {},Level: {}".format(
                 m['NATT'], m['DA'], m['SA'], m['SD'], m['MR'], m['Int'], m['Ali'], m['Size'], m['Lvl'])
             wrapper = textwrap.TextWrapper(initial_indent="\t", width=72, subsequent_indent="\t")
             out = wrapper.fill(str)
-            logging.debug("{}".format(out))
+            logging.info("{}".format(out))
             monsters.append(m)
     return (monsters)
 
-def get_monster_hp(monster, cnt, maxhp=True):
-    hd = "{}".format(monster['HD'])
+#
+# Returns a list of cnt hp roled as per monster HD
+#
+#    monster to role from
+#    cnt     numnber of item on return list
+#    maxhp   user 8 hit [oomts per die instead of roling
+#
+
+def get_monster_hp(monster, cnt=1, maxhp=True):
+
+    try: 
+        hd = "{}".format(monster['HD'])
+    except:
+        hd = "{}".format(monster['hd'])
+       
     plus = None
     minus = None
     if "HP" in hd:
@@ -104,7 +117,6 @@ def get_monster_hp(monster, cnt, maxhp=True):
             if hp < 1:
                 hp = 1
             hp_list.append(int(hp))
-    monster['level'] = hd
     return hp_list
 
 

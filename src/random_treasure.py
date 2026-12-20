@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 #!/usr/bin/python
+=======
+#!/usr/b}in/python
+>>>>>>> 9de8bfcab1b33953e6a976ee456fdc20150773c8
 from utils import * 
 import string
 import argparse
