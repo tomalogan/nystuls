@@ -30,9 +30,9 @@ def set_scroll_subtype(item):
     item['name'] = item['name'] + " ({}) (".format(classtype)
     out = ""
     level_list = []
-    for x in xrange(num):
+    for x in range(num):
         level_list.append(random.randint(low_level_range, high_level_range))
     level_list = sorted(level_list)
-    for x in xrange(num):
+    for x in range(num):
         out = out + "{},".format(level_list[x])
     item['name'] = item['name'] + "{})".format(out[:len(out) - 1])

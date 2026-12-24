@@ -479,6 +479,7 @@ def Print_Character(c, cnt):
     else:
         numatt_str = "{}".format(numatt)
 
+    c['hp'] = int(c['hp'])
     if cnt:
         logging.info("({}) {},{},Lvl:{},AC:{},HP:{},S:{},I:{},W:{},D:{},C:{},Ch:{},#A:{}(+{}/+{})".
                      format(cnt, c['class'], c['race'], c['level'], c['ac'], c['hp'], c['strength'], c['intelligence'],

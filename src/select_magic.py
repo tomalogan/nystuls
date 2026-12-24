@@ -46,7 +46,7 @@ def show_cart(cart):
     logging.info("-----------------------  Cart Contents -------------------------------------")
     logging.info("----------------------------------------------------------------------------")
     if len(cart['items']) > 0:
-        for x in xrange(len(cart['items'])):
+        for x in range(len(cart['items'])):
             # Print out the item
             item = cart['items'][x]
             if item is not None:
@@ -73,7 +73,7 @@ def checkout(cart, name):
     f = open("{}.{}.cart.txt".format(name, date), "w")
     f.write("-------- Purchase for {} ----------------------------------------------------\n".format(name))
     logging.info("-------- Purchase for {} ----------------------------------------------------".format(name))
-    for x in xrange(len(cart['items'])):
+    for x in range(len(cart['items'])):
         item = cart['items'][x]
         if item is not None:
             gp = int(item['gplo'])

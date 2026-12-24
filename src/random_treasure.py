@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 #!/usr/bin/python
-=======
-#!/usr/b}in/python
->>>>>>> 9de8bfcab1b33953e6a976ee456fdc20150773c8
 from utils import * 
 import string
 import argparse
@@ -371,7 +367,7 @@ def print_coins(cp, sp, ep, gp, pp):
         out = out + "PP: {},".format(pp)
     out = out[:len(out) - 1]
     if some:
-        logging.info("{}".format(out))
+        logging.debug("{}".format(out))
         return out
     else:
         return None
@@ -380,11 +376,11 @@ def print_coins(cp, sp, ep, gp, pp):
 def print_gems(gems,total_value):
     text = "Gems: "
     for gem in gems:
-        text = text + "{} (x{}),".format(gem['value'], gem['count'])
+        text = text + "{} (x{}),".format(int(gem['value']), int(gem['count']))
     text = text[:len(text) - 1]
     wrapper = textwrap.TextWrapper(initial_indent="", width=72, subsequent_indent="\t")
     text = wrapper.fill(text)
-    logging.info("{}".format(text))
+    logging.debug("{}".format(text))
     logging.info("Total Gem Value: {}".format(total_value))
     return (text)
 
@@ -392,7 +388,7 @@ def print_gems(gems,total_value):
 def print_jewelry(jewels,total_value):
     out = "Jewelry: "
     for jewel in jewels:
-        out = out + "{} (x{}),".format(jewel['value'], jewel['count'])
+        out = out + "{} (x{}),".format(int(jewel['value']), int(jewel['count']))
     out = out[:len(out) - 1]
     wrapper = textwrap.TextWrapper(initial_indent="", width=72, subsequent_indent="\t")
     out = wrapper.fill(out)
@@ -436,7 +432,7 @@ def get_any_magic(tables):
 def get_magic(tables, x):
     list = []
     pct = random.randrange(1, 100)
-    logging.info("Treasure type: {}".format(x))
+    logging.debug("Treasure type: {}".format(x))
     if x == 'A':
         if pct <= 30:
             list.append(get_any_magic(tables))
@@ -522,62 +518,35 @@ def get_magic(tables, x):
         if pct <= 70:
             list.append(get_ring(tables))
             list.append(get_rod_staff(tables))
-            list.append(get_misc_magic(tables))
-            list.append(get_armor_shield(tables))
             list.append(get_sword(tables))
             list.append(get_misc_weapon(tables))
     elif x == 'V':
         if pct <= 85:
             logging.info("Got treasure type v")
-            logging.info("\n")
             logging.info("Getting ring")
-            logging.info("\n")
             list.append(get_ring(tables))
-            logging.info("\n")
             logging.info("Getting ring")
-            logging.info("\n")
             list.append(get_ring(tables))
-            logging.info("\n")
             logging.info("Getting rod-staff-wand")
-            logging.info("\n")
             list.append(get_rod_staff(tables))
-            logging.info("\n")
             logging.info("Getting rod-staff-wand")
-            logging.info("\n")
             list.append(get_rod_staff(tables))
-            logging.info("\n")
             logging.info("Getting misc-magic")
-            logging.info("\n")
             list.append(get_misc_magic(tables))
-            logging.info("\n")
             logging.info("Getting misc-magic")
-            logging.info("\n")
             list.append(get_misc_magic(tables))
-            logging.info("\n")
             logging.info("Getting armor-shield")
-            logging.info("\n")
             list.append(get_armor_shield(tables))
-            logging.info("\n")
             logging.info("Getting armor-shield")
-            logging.info("\n")
             list.append(get_armor_shield(tables))
-            logging.info("\n")
             logging.info("Getting sword")
-            logging.info("\n")
             list.append(get_sword(tables))
-            logging.info("\n")
             logging.info("Getting sword")
-            logging.info("\n")
             list.append(get_sword(tables))
-            logging.info("\n")
             logging.info("Getting misc-weapon")
-            logging.info("\n")
             list.append(get_misc_weapon(tables))
-            logging.info("\n")
             logging.info("Getting misc-weapon")
-            logging.info("\n")
             list.append(get_misc_weapon(tables))
-            logging.info("\n")
     elif x == 'W':
         if pct <= 55:
             list.append(new_item("Map", 1000, 100))
@@ -620,30 +589,29 @@ def find_coin_quantity(x, lo, hi, pct, multiplier,platinum=False):
 
 
 
-def get_random_treasure(x, multiplier=1):
-    tables = read_tables()
+def get_random_treasure(x,tables, multiplier=1):
     loot = {}
     
     x = x.upper()
     logging.info("Looking for treasure type {}".format(x))
-    logging.info("passed in Multiplier of ".format(multiplier))
+    logging.debug("passed in Multiplier of ".format(multiplier))
 
-    logging.info("Copper lo, hi, pct = {} {} {}".format(copper[types.index(x)][0], \
+    logging.debug("Copper lo, hi, pct = {} {} {}".format(copper[types.index(x)][0], \
         copper[types.index(x)][1], copper[types.index(x)][2]))
 
-    logging.info("Silver lo, hi, pct = {} {} {}".format(silver[types.index(x)][0], \
+    logging.debug("Silver lo, hi, pct = {} {} {}".format(silver[types.index(x)][0], \
         silver[types.index(x)][1], silver[types.index(x)][2]))
 
-    logging.info("Electrum lo, hi, pct = {} {} {}".format(electrum[types.index(x)][0], \
+    logging.debug("Electrum lo, hi, pct = {} {} {}".format(electrum[types.index(x)][0], \
         electrum[types.index(x)][1], electrum[types.index(x)][2]))
 
-    logging.info("Gold lo, hi, pct = {} {} {}".format(gold[types.index(x)][0], \
+    logging.debug("Gold lo, hi, pct = {} {} {}".format(gold[types.index(x)][0], \
         gold[types.index(x)][1], gold[types.index(x)][2]))
  
-    logging.info("Platinum lo, hi, pct = {} {} {}".format(platinum[types.index(x)][0], \
+    logging.debug("Platinum lo, hi, pct = {} {} {}".format(platinum[types.index(x)][0], \
         platinum[types.index(x)][1], platinum[types.index(x)][2]))
 
-    logging.info("Gems lo, hi, pct = {} {} {}".format(gems[types.index(x)][0], \
+    logging.debug("Gems lo, hi, pct = {} {} {}".format(gems[types.index(x)][0], \
         gems[types.index(x)][1], gems[types.index(x)][2]))
 
     cp = find_coin_quantity(x, copper[types.index(x)][0], copper[types.index(x)][1], \
@@ -663,40 +631,50 @@ def get_random_treasure(x, multiplier=1):
 
     gem = find_quantity(x, gems[types.index(x)][0], gems[types.index(x)][1], \
         gems[types.index(x)][2],multiplier)
-    logging.info("Found {} gems".format(gem))
-
-    jwl = find_quantity(x, jewelry[types.index(x)][0], jewelry[types.index(x)][1], \
-        jewelry[types.index(x)][2],multiplier)
-    logging.info("Found {} pieces of jewelry".format(jwl))
 
     if gem:
+        logging.info("Found {} gems".format(gem))
         loot['gems'], loot['gem_total'] = get_gems(gem)
     else:
+        logging.info("Found no gems".format(gem))
         loot['gems'] = None
         loot['gem_total'] = None
 
+    jwl = find_quantity(x, jewelry[types.index(x)][0], jewelry[types.index(x)][1], \
+        jewelry[types.index(x)][2],multiplier)
+
     if jwl:
+        logging.info("Found {} pieces of jewelry".format(jwl))
         loot['jewelry'], loot['jewelry_total'] = get_jewelry(jwl)
     else:
+        logging.info("Found no pieces of jewelry".format(jwl))
         loot['jewelry'] = None
         loot['jewelry_total'] = None
 
     loot['magic'] = get_magic(tables, x)
+    if len(loot['magic']) > 0:
+        logging.info("Found {} magic items".format(len(loot['magic'])))
+    else:
+        logging.info("No magic items found")
 
     out = print_coins(cp, sp, ep, gp, pp)
     if not out:
         out = ''
     else:
-        out = out + " "
+        out = out + "\n"
 
     if loot['gem_total']:
-        out = out + print_gems(loot['gems'],loot['gem_total']) + " "
+        out = out + print_gems(loot['gems'],loot['gem_total']) + "\n"
 
     if loot['jewelry_total']:
-        out = out + print_jewelry(loot['jewelry'],loot['jewelry_total']) + " "
+        out = out + print_jewelry(loot['jewelry'],loot['jewelry_total']) + "\n"
 
     if len(loot['magic']) > 0:
-        out = out + print_magic(loot['magic'])
+        out = out + print_magic(loot['magic']) + "\n"
+
+    logging.info("Final Loot List:")
+    logging.info("----------------")
+    logging.info("{}".format(out))
 
     return (out)
 
@@ -722,12 +700,11 @@ if __name__ == '__main__':
 
     tables = read_tables()
     if args.type:
-        get_random_treasure(args.type)
+        get_random_treasure(args.type,tables)
     elif args.single:
         item = []
         item.append(get_any_magic(tables))
         logging.info("{}".item)
-        #print(item[0]['name'])
     else:
         logging.info("Must choose an option")
 
